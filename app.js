@@ -1,17 +1,18 @@
 const paths = [
-  { title: "Data structures", category: "Code", tag: "THINK IN BUILDING BLOCKS", description: "Make sense of the structures behind the software you use every day.", level: "Start anywhere", lessons: "24 short lessons", symbol: "⌘", tint: "#e3edcf" },
-  { title: "Python, gently", category: "Code", tag: "YOUR FIRST LINES OF CODE", description: "Learn a friendly, powerful language through small hands-on projects.", level: "Beginner friendly", lessons: "18 short lessons", symbol: "Py", tint: "#dce9f0" },
-  { title: "Web development", category: "Build", tag: "FROM IDEA TO INTERFACE", description: "Put HTML, CSS, and JavaScript together to make something real.", level: "Beginner friendly", lessons: "32 short lessons", symbol: "◫", tint: "#f5e2d7" },
-  { title: "Machine learning", category: "Explore", tag: "FIND THE SIGNAL", description: "Understand how computers learn patterns from examples and data.", level: "Build your base", lessons: "21 short lessons", symbol: "✳", tint: "#e9e1f2" },
-  { title: "System design", category: "Build", tag: "THINK IN SYSTEMS", description: "Explore the choices that help services stay useful as they grow.", level: "Intermediate", lessons: "16 short lessons", symbol: "⤢", tint: "#e8edcf" },
-  { title: "Product design", category: "Create", tag: "MAKE IT MAKE SENSE", description: "Turn a good question into a clear, thoughtful user experience.", level: "Start anywhere", lessons: "14 short lessons", symbol: "◉", tint: "#f3dfe0" },
-  { title: "SQL & databases", category: "Code", tag: "GET TO KNOW YOUR DATA", description: "Ask better questions of data and learn how information is stored.", level: "Beginner friendly", lessons: "12 short lessons", symbol: "▤", tint: "#dceae1" },
-  { title: "Cloud foundations", category: "Explore", tag: "BEYOND YOUR LAPTOP", description: "A practical introduction to cloud services and modern infrastructure.", level: "Build your base", lessons: "19 short lessons", symbol: "☁", tint: "#e2e6f5" },
-  { title: "Algorithms", category: "Code", tag: "SOLVE WITH INTENTION", description: "Practice the patterns that make problem solving feel less mysterious.", level: "Build your base", lessons: "27 short lessons", symbol: "↗", tint: "#f1ebd4" }
+  { title: "Data structures", category: "Code", tag: "THINK IN BUILDING BLOCKS", description: "Make sense of the structures behind the software you use every day.", level: "Start anywhere", lessons: "24 short lessons", symbol: "⌘", tint: "#d9f4a8" },
+  { title: "Python, gently", category: "Code", tag: "YOUR FIRST LINES OF CODE", description: "Learn a friendly, powerful language through small hands-on projects.", level: "Beginner friendly", lessons: "18 short lessons", symbol: "Py", tint: "#c7ecfa" },
+  { title: "C++ foundations", category: "Code", tag: "BUILD CLOSE TO THE MACHINE", description: "Learn C++ fundamentals, memory, classes, and the standard library through clear examples.", level: "Beginner friendly", lessons: "20 short lessons", symbol: "C++", tint: "#c8dfff" },
+  { title: "Web development", category: "Build", tag: "FROM IDEA TO INTERFACE", description: "Put HTML, CSS, and JavaScript together to make something real.", level: "Beginner friendly", lessons: "32 short lessons", symbol: "◫", tint: "#ffd5c4" },
+  { title: "Machine learning", category: "Explore", tag: "FIND THE SIGNAL", description: "Understand how computers learn patterns from examples and data.", level: "Build your base", lessons: "21 short lessons", symbol: "✳", tint: "#dfd2ff" },
+  { title: "System design", category: "Build", tag: "THINK IN SYSTEMS", description: "Explore the choices that help services stay useful as they grow.", level: "Intermediate", lessons: "16 short lessons", symbol: "⤢", tint: "#d4f3d6" },
+  { title: "Product design", category: "Create", tag: "MAKE IT MAKE SENSE", description: "Turn a good question into a clear, thoughtful user experience.", level: "Start anywhere", lessons: "14 short lessons", symbol: "◉", tint: "#ffd4df" },
+  { title: "SQL & databases", category: "Code", tag: "GET TO KNOW YOUR DATA", description: "Ask better questions of data and learn how information is stored.", level: "Beginner friendly", lessons: "12 short lessons", symbol: "▤", tint: "#c4f2df" },
+  { title: "Cloud foundations", category: "Explore", tag: "BEYOND YOUR LAPTOP", description: "A practical introduction to cloud services and modern infrastructure.", level: "Build your base", lessons: "19 short lessons", symbol: "☁", tint: "#d2dcff" },
+  { title: "Algorithms", category: "Code", tag: "SOLVE WITH INTENTION", description: "Practice the patterns that make problem solving feel less mysterious.", level: "Build your base", lessons: "27 short lessons", symbol: "↗", tint: "#ffe9b8" }
 ];
 
 const categories = ["All paths", "Code", "Build", "Explore", "Create"];
-const topics = ["Python", "Data structures", "Web design", "Algorithms", "Machine learning", "System design"];
+const topics = ["Python", "C++", "Data structures", "Web design", "Algorithms", "Machine learning", "System design"];
 const grid = document.querySelector("#path-grid");
 const tabs = document.querySelector("#filter-tabs");
 const search = document.querySelector("#site-search");
@@ -30,7 +31,7 @@ function renderPaths() {
   empty.hidden = visible.length > 0;
   grid.innerHTML = visible.map((path, index) => {
     const originalIndex = paths.indexOf(path) + 1;
-    return `<article class="path-card"><div class="card-top"><span class="card-icon" style="background:${path.tint}">${path.symbol}</span><span class="card-index">${String(originalIndex).padStart(2, "0")} / 09</span></div><span class="card-tag">${path.tag}</span><h3>${path.title}</h3><p>${path.description}</p><div class="card-meta"><span>${path.level} · ${path.lessons}</span><a href="#courses" aria-label="Explore ${path.title}">↗</a></div></article>`;
+    return `<article class="path-card"><div class="card-top"><span class="card-icon" style="background:${path.tint}">${path.symbol}</span><span class="card-index">${String(originalIndex).padStart(2, "0")} / 10</span></div><span class="card-tag">${path.tag}</span><h3>${path.title}</h3><p>${path.description}</p><div class="card-meta"><span>${path.level} · ${path.lessons}</span><a href="#courses" aria-label="Explore ${path.title}">↗</a></div></article>`;
   }).join("");
 }
 
@@ -66,10 +67,13 @@ document.querySelector("#clear-search").addEventListener("click", () => {
 });
 
 const themeToggle = document.querySelector(".theme-toggle");
+const themeMeta = document.querySelector('meta[name="theme-color"]');
 function applyTheme(theme) {
-  document.body.classList.toggle("dark", theme === "dark");
-  themeToggle.setAttribute("aria-label", theme === "dark" ? "Switch to light theme" : "Switch to dark theme");
-  themeToggle.innerHTML = theme === "dark"
+  const isDark = theme === "dark";
+  document.body.classList.toggle("dark", isDark);
+  if (themeMeta) themeMeta.setAttribute("content", isDark ? "#07100c" : "#eaf2ee");
+  themeToggle.setAttribute("aria-label", isDark ? "Switch to light theme" : "Switch to dark theme");
+  themeToggle.innerHTML = isDark
     ? '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg>'
     : '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.2 15.3A8.4 8.4 0 0 1 8.7 3.8a8.5 8.5 0 1 0 11.5 11.5Z" /></svg>';
 }
@@ -124,6 +128,8 @@ document.addEventListener("keydown", event => {
 // Local learning library and page router. Progress is kept on this device.
 const lessons = [
   { id: "python-basics", title: "Python: your first steps", topic: "Python", level: "Beginner", time: "8 min", summary: "Meet variables, values, and the small building blocks behind a Python program.", intro: "Python is a programming language designed to read clearly. A program is a set of instructions, and Python lets you write those instructions in a compact, expressive way.", sections: [{ title: "Values and variables", text: "A value is a piece of information. A variable gives that information a name so you can use it later.", code: 'name = "Ada"\nscore = 3\nprint(name, score)' }, { title: "Types you will meet often", text: "Strings hold text, integers hold whole numbers, floats hold decimal numbers, and booleans represent true or false. Python can infer a value’s type from how you write it.", code: 'message = "hello"  # string\ncount = 4          # integer\nratio = 0.5        # float\nready = True       # boolean' }, { title: "Make a decision", text: "An if statement runs a block only when its condition is true. Indentation marks which instructions belong to the block.", code: 'temperature = 22\nif temperature > 20:\n    print("A warm day")\nelse:\n    print("Bring a jacket")' }], quiz: { question: "Which value is a boolean?", choices: ["'False'", "0", "False", "'0'"], answer: 2, explanation: "False without quotes is a boolean. With quotes, it would be a string." } },
+  { id: "cpp-basics", title: "C++: your first program", topic: "C++", level: "Beginner", time: "9 min", summary: "Meet C++ types, variables, input, output, and the structure of a simple program.", intro: "C++ combines low-level control with powerful abstractions. Every C++ program starts with instructions the compiler translates into a form your machine can execute.", sections: [{ title: "The smallest useful program", text: "The main function is the entry point of a C++ program. iostream provides the standard input and output objects.", code: '#include <iostream>\n\nint main() {\n    std::cout << "Hello, C++!\\n";\n    return 0;\n}' }, { title: "Types and variables", text: "C++ is statically typed, so variables have a type that is known when the program is compiled. Modern C++ can infer local types with auto.", code: 'int age = 20;\ndouble height = 1.75;\nstd::string name = "Ada";\nauto score = 100;' }, { title: "Read input and make decisions", text: "Use std::cin for input and if statements to run code based on a condition.", code: '#include <iostream>\n\nint main() {\n    int number;\n    std::cin >> number;\n    if (number >= 10)\n        std::cout << "Large\\n";\n}' }], quiz: { question: "Which function is the entry point of a C++ program?", choices: ["start()", "main()", "run()", "cppMain()"], answer: 1, explanation: "C++ begins execution at the main function." } },
+  { id: "cpp-collections", title: "C++ vectors and references", topic: "C++", level: "Beginner", time: "11 min", summary: "Store ordered values with vector and avoid copies with const references.", intro: "The C++ standard library provides common containers and algorithms. std::vector is a resizeable array that manages its memory automatically.", sections: [{ title: "Create and update a vector", text: "A vector holds elements of one type in continuous memory. push_back adds an item to the end.", code: '#include <vector>\n\nstd::vector<int> scores = {8, 10, 12};\nscores.push_back(15);\nstd::cout << scores[0] << "\\n";' }, { title: "Loop safely", text: "Range-based loops visit every item. For read-only access, const references avoid copying and prevent accidental changes.", code: 'for (const int& score : scores) {\n    std::cout << score << "\\n";\n}' }, { title: "Pass data clearly", text: "Use const references for large read-only values, and a reference when a function needs to modify the caller’s value.", code: 'void addBonus(std::vector<int>& scores) {\n    for (int& score : scores)\n        ++score;\n}' }], quiz: { question: "Which standard container provides a resizeable array?", choices: ["std::array", "std::vector", "std::stack", "std::map"], answer: 1, explanation: "std::vector is the standard resizeable array container." } },
   { id: "arrays", title: "Arrays and lists", topic: "Data structures", level: "Beginner", time: "10 min", summary: "Store items in order and learn the operations you will use every day.", intro: "A list keeps a sequence of values in one place. You can read an item by its position, add new items, and loop through the sequence.", sections: [{ title: "Create a list", text: "Python lists use square brackets. Positions start at zero, so the first item is at index 0.", code: 'colors = ["green", "blue", "coral"]\nprint(colors[0])  # green' }, { title: "Walk through every item", text: "A for loop visits items one at a time. This is often clearer than manually reading each position.", code: 'for color in colors:\n    print(color)' }, { title: "Choose the right operation", text: "Appending is usually constant time. Inserting at the front shifts existing items, so it takes longer as the list grows.", code: 'colors.append("gold")\nfirst = colors.pop(0)' }], quiz: { question: "What is the index of the first item in a Python list?", choices: ["0", "1", "-1", "It has no index"], answer: 0, explanation: "Python uses zero-based indexing, so the first position is 0." } },
   { id: "two-pointers", title: "The two-pointer pattern", topic: "Algorithms", level: "Intermediate", time: "12 min", summary: "Solve sequence problems with two positions that move with purpose.", intro: "Two pointers are two indices into a sequence. By moving them according to what you learn at each step, you can often avoid checking every possible pair.", sections: [{ title: "Start at both ends", text: "For a sorted list, place one pointer at the beginning and one at the end. Compare their values and move the pointer that can bring the sum closer to your target.", code: 'left = 0\nright = len(values) - 1\nwhile left < right:\n    total = values[left] + values[right]\n    if total == target:\n        return [left, right]\n    if total < target:\n        left += 1\n    else:\n        right -= 1' }, { title: "Why it is faster", text: "Each step moves one pointer inward. The pointers move at most n times in total, so the scan is O(n), compared with O(n²) for trying every pair.", code: '([1, 3, 4, 6, 8], 10)  # -> [1, 4]' }, { title: "When to use it", text: "Look for sorted arrays, pairs with a target sum, palindromes, or tasks that compare values from opposite ends." }], quiz: { question: "How many times can the pointers move in a single pass?", choices: ["At most n times in total", "Exactly n² times", "Only once", "It depends on sorting"], answer: 0, explanation: "Together, the pointers move inward through the array at most n times." } },
   { id: "html-css", title: "A page with HTML and CSS", topic: "Web development", level: "Beginner", time: "9 min", summary: "Give a web page structure, then shape how it looks.", intro: "HTML describes what is on a page. CSS describes how those elements look and how they fit together. Browsers combine both to create the interface you see.", sections: [{ title: "Describe the content", text: "Elements such as headings, paragraphs, links, and buttons give the page its structure and meaning.", code: '<main>\n  <h1>Hello, web</h1>\n  <p>A page starts with structure.</p>\n  <a href="/about">Learn more</a>\n</main>' }, { title: "Style with selectors", text: "A CSS selector chooses elements. Declarations inside braces set their appearance.", code: 'h1 {\n  color: seagreen;\n  font-size: 2rem;\n}' }, { title: "Build for different screens", text: "Flexible layouts and media queries help content adapt to phones, tablets, and wide screens." }], quiz: { question: "Which language describes the visual presentation of a web page?", choices: ["HTML", "CSS", "SQL", "HTTP"], answer: 1, explanation: "CSS controls styles and layout; HTML provides the page structure." } },
@@ -131,10 +137,11 @@ const lessons = [
   { id: "recursion", title: "Recursion without the mystery", topic: "Algorithms", level: "Intermediate", time: "13 min", summary: "Break a problem into smaller versions of itself and know when to stop.", intro: "A recursive function calls itself on a smaller problem. Every recursive solution needs a base case that stops the calls.", sections: [{ title: "Find the base case", text: "The base case handles the smallest input directly. Without it, the function keeps calling itself until it runs out of stack space.", code: 'def countdown(n):\n    if n == 0:       # base case\n        return\n    print(n)\n    countdown(n - 1)' }, { title: "Make progress", text: "Each recursive call should move closer to the base case. Here, n decreases by one each time.", code: 'countdown(3)\n# 3\n# 2\n# 1' }, { title: "Think about the call stack", text: "Each call pauses while its smaller call runs. Once the base case returns, the paused calls finish in reverse order." }], quiz: { question: "What prevents a recursive function from calling itself forever?", choices: ["A loop", "A base case", "A variable", "A return type"], answer: 1, explanation: "The base case provides a direct answer for the smallest input and stops recursion." } }
 ];
 const courses = [
-  { id: "dsa-roadmap", name: "A calmer DSA roadmap", area: "Computer science", duration: "6 weeks", lessons: 24, level: "Beginner to intermediate", color: "#e5efd4", mark: "01", description: "Build a reliable foundation in data structures, patterns, and problem solving—one manageable lesson at a time." },
-  { id: "web-studio", name: "Build your first web studio", area: "Web development", duration: "4 weeks", lessons: 18, level: "Beginner", color: "#f4e1d7", mark: "02", description: "Make a portfolio site from scratch while learning semantic HTML, responsive CSS, and JavaScript." },
-  { id: "python-fieldnotes", name: "Python field notes", area: "Programming", duration: "3 weeks", lessons: 16, level: "Beginner", color: "#dfe7f2", mark: "03", description: "A project-led tour of Python basics, collections, functions, and useful everyday scripts." },
-  { id: "sql-starter", name: "SQL for curious people", area: "Data", duration: "2 weeks", lessons: 12, level: "Beginner", color: "#eee5f1", mark: "04", description: "Learn to query real-shaped data, make joins, and explain what your results mean." }
+  { id: "dsa-roadmap", name: "A calmer DSA roadmap", area: "Computer science", duration: "6 weeks", lessons: 24, level: "Beginner to intermediate", color: "#d9f4a8", mark: "01", description: "Build a reliable foundation in data structures, patterns, and problem solving—one manageable lesson at a time." },
+  { id: "web-studio", name: "Build your first web studio", area: "Web development", duration: "4 weeks", lessons: 18, level: "Beginner", color: "#ffd5c4", mark: "02", description: "Make a portfolio site from scratch while learning semantic HTML, responsive CSS, and JavaScript." },
+  { id: "python-fieldnotes", name: "Python field notes", area: "Programming", duration: "3 weeks", lessons: 16, level: "Beginner", color: "#c7ecfa", mark: "03", description: "A project-led tour of Python basics, collections, functions, and useful everyday scripts." },
+  { id: "sql-starter", name: "SQL for curious people", area: "Data", duration: "2 weeks", lessons: 12, level: "Beginner", color: "#dfd2ff", mark: "04", description: "Learn to query real-shaped data, make joins, and explain what your results mean." },
+  { id: "cpp-roadmap", name: "C++ from the ground up", area: "C++", duration: "5 weeks", lessons: 20, level: "Beginner", color: "#c8dfff", mark: "05", description: "Learn C++ syntax, control flow, functions, classes, memory, containers, and standard-library tools." }
 ];
 const problems = [
   { id: "two-sum", title: "Find a pair", topic: "Arrays", difficulty: "Easy", acceptance: "62%", statement: "Given an array of distinct numbers and a target, return the indices of the two values that add up to the target. Return the indices in ascending order.", example: "values = [2, 7, 11, 15], target = 9 → [0, 1]", functionName: "twoSum", starter: "function twoSum(values, target) {\n  // Return the two indices whose values add to target.\n  return [];\n}", cases: [{ input: [[2, 7, 11, 15], 9], output: [0, 1] }, { input: [[3, 2, 4], 6], output: [1, 2] }, { input: [[1, 5, 8, 12], 13], output: [0, 3] }], hint: "Try saving each value’s index in a map. For every number, check whether target - number has appeared already." },
@@ -170,7 +177,7 @@ function tutorialCard(item) {
 }
 function courseCard(item) {
   const enrolled = getList(enrolledKey).includes(item.id);
-  return `<article class="course-card"><div class="course-art" style="--course-color:${item.color}"><span>${item.mark}</span><i>${item.area}</i><b>${item.mark === "01" ? "↗" : item.mark === "02" ? "◫" : item.mark === "03" ? "Py" : "▤"}</b></div><div class="course-info"><span class="library-tag">${esc(item.area.toUpperCase())}</span><h2>${esc(item.name)}</h2><p>${esc(item.description)}</p><div class="course-meta"><span>${esc(item.duration)}</span><span>${item.lessons} lessons</span><span>${esc(item.level)}</span></div><a class="course-detail-link" href="#course/${item.id}">View curriculum ${arrow}</a><button type="button" class="button ${enrolled ? "button-enrolled" : "button-dark"}" data-enroll="${item.id}">${enrolled ? "✓ In your library" : "Add to my learning"} ${arrow}</button></div></article>`;
+  return `<article class="course-card"><div class="course-art" style="--course-color:${item.color}"><span>${item.mark}</span><i>${item.area}</i><b>${item.mark === "01" ? "↗" : item.mark === "02" ? "◫" : item.mark === "03" ? "Py" : item.mark === "05" ? "C++" : "▤"}</b></div><div class="course-info"><span class="library-tag">${esc(item.area.toUpperCase())}</span><h2>${esc(item.name)}</h2><p>${esc(item.description)}</p><div class="course-meta"><span>${esc(item.duration)}</span><span>${item.lessons} lessons</span><span>${esc(item.level)}</span></div><a class="course-detail-link" href="#course/${item.id}">View curriculum ${arrow}</a><button type="button" class="button ${enrolled ? "button-enrolled" : "button-dark"}" data-enroll="${item.id}">${enrolled ? "✓ In your library" : "Add to my learning"} ${arrow}</button></div></article>`;
 }
 function problemCard(item) {
   return `<a class="problem-card" href="#problem/${item.id}"><span class="problem-number">#${String(problems.indexOf(item) + 1).padStart(2, "0")}</span><span class="problem-content"><strong>${esc(item.title)}</strong><small>${esc(item.topic)} · ${item.acceptance} accepted</small></span><span class="difficulty difficulty-${item.difficulty.toLowerCase()}">${item.difficulty}</span><span class="problem-arrow">↗</span></a>`;
@@ -196,7 +203,7 @@ function renderLesson(id) {
 function renderCourses() {
   routeRoot.innerHTML = `${pageHead("LEARNING PATHS", "Go from curious to <em>capable.</em>", "Guided courses give your learning a shape. Pick a subject, follow the milestones, and keep your progress in one place.")}<div class="course-banner"><span class="eyebrow eyebrow-light">A GOOD FIRST MOVE</span><h2>Small steps.<br />Real momentum.</h2><p>Each path is broken into short lessons and hands-on practice, so you always know what comes next.</p><a href="#dashboard" class="button button-lime">View my learning ${arrow}</a><span class="banner-orbit">igo</span></div><div class="app-section-title"><div><span class="eyebrow eyebrow-muted">THE COURSE SHELF</span><h2>Pick up a new thread.</h2></div><span>${courses.length} LEARNING PATHS</span></div><div class="courses-list">${courses.map(courseCard).join("")}</div>`;
 }
-const courseLessonIds = { "dsa-roadmap": ["arrays", "two-pointers", "recursion"], "web-studio": ["html-css", "python-basics"], "python-fieldnotes": ["python-basics", "arrays", "recursion"], "sql-starter": ["sql-joins", "arrays"] };
+const courseLessonIds = { "dsa-roadmap": ["arrays", "two-pointers", "recursion"], "web-studio": ["html-css", "python-basics"], "python-fieldnotes": ["python-basics", "arrays", "recursion"], "sql-starter": ["sql-joins", "arrays"], "cpp-roadmap": ["cpp-basics", "cpp-collections", "arrays"] };
 function renderCourse(id) {
   const course = courses.find(item => item.id === id);
   if (!course) return renderCourses();
@@ -204,7 +211,7 @@ function renderCourse(id) {
   const completed = getList(completedKey);
   const done = ids.filter(lessonId => completed.includes(lessonId)).length;
   const enrolled = getList(enrolledKey).includes(id);
-  routeRoot.innerHTML = `<div class="reader-layout course-reader"><aside class="reader-rail"><a class="back-link" href="#courses">← All learning paths</a><div class="reader-rail-label">PATH OVERVIEW</div><nav><a href="#course/${id}">About this path</a><a href="#course-curriculum">Curriculum</a><a href="#practice">Practice room</a></nav><div class="reader-progress"><span>PATH PROGRESS</span><b>${Math.round(done / Math.max(1, ids.length) * 100)}%</b><i><u style="width:${done / Math.max(1, ids.length) * 100}%"></u></i></div></aside><article class="lesson-article"><div class="course-art course-detail-art" style="--course-color:${course.color}"><span>${course.mark}</span><i>${esc(course.area)}</i><b>${course.mark === "01" ? "↗" : course.mark === "02" ? "◫" : course.mark === "03" ? "Py" : "▤"}</b></div><div class="eyebrow eyebrow-muted"><span class="eyebrow-dot"></span>${esc(course.area.toUpperCase())} · ${esc(course.level.toUpperCase())}</div><h1>${esc(course.name)}</h1><p class="lesson-deck">${esc(course.description)}</p><div class="course-detail-metrics"><span>${course.lessons} short lessons</span><span>${esc(course.duration)}</span><span>${ids.length} sample lessons available</span></div><button type="button" class="button ${enrolled ? "button-enrolled" : "button-dark"}" data-enroll="${id}">${enrolled ? "✓ Added to your learning" : "Add this path to my learning"} ${arrow}</button><section id="course-curriculum" class="curriculum"><div class="app-section-title compact"><div><span class="eyebrow eyebrow-muted">THE CURRICULUM</span><h2>Take it one lesson at a time.</h2></div><span>${done} / ${ids.length} DONE</span></div>${ids.map((lessonId, index) => { const lesson = lessons.find(x => x.id === lessonId); if (!lesson) return ""; const isDone = completed.includes(lessonId); return `<a class="curriculum-row" href="#lesson/${lessonId}"><span>${isDone ? "✓" : String(index + 1).padStart(2, "0")}</span><div><strong>${esc(lesson.title)}</strong><small>${esc(lesson.summary)}</small></div><i>${isDone ? "DONE" : esc(lesson.time.toUpperCase())}</i><b>↗</b></a>`; }).join("")}</section><div class="inline-callout course-callout"><div><span class="eyebrow eyebrow-muted">NEED A CHANGE OF PACE?</span><h2>Try a problem instead.</h2><p>Practice is another way to learn the same idea.</p></div><a class="button button-dark" href="#practice">Go to practice ${arrow}</a></div></article></div>`;
+  routeRoot.innerHTML = `<div class="reader-layout course-reader"><aside class="reader-rail"><a class="back-link" href="#courses">← All learning paths</a><div class="reader-rail-label">PATH OVERVIEW</div><nav><a href="#course/${id}">About this path</a><a href="#course-curriculum">Curriculum</a><a href="#practice">Practice room</a></nav><div class="reader-progress"><span>PATH PROGRESS</span><b>${Math.round(done / Math.max(1, ids.length) * 100)}%</b><i><u style="width:${done / Math.max(1, ids.length) * 100}%"></u></i></div></aside><article class="lesson-article"><div class="course-art course-detail-art" style="--course-color:${course.color}"><span>${course.mark}</span><i>${esc(course.area)}</i><b>${course.mark === "01" ? "↗" : course.mark === "02" ? "◫" : course.mark === "03" ? "Py" : course.mark === "05" ? "C++" : "▤"}</b></div><div class="eyebrow eyebrow-muted"><span class="eyebrow-dot"></span>${esc(course.area.toUpperCase())} · ${esc(course.level.toUpperCase())}</div><h1>${esc(course.name)}</h1><p class="lesson-deck">${esc(course.description)}</p><div class="course-detail-metrics"><span>${course.lessons} short lessons</span><span>${esc(course.duration)}</span><span>${ids.length} sample lessons available</span></div><button type="button" class="button ${enrolled ? "button-enrolled" : "button-dark"}" data-enroll="${id}">${enrolled ? "✓ Added to your learning" : "Add this path to my learning"} ${arrow}</button><section id="course-curriculum" class="curriculum"><div class="app-section-title compact"><div><span class="eyebrow eyebrow-muted">THE CURRICULUM</span><h2>Take it one lesson at a time.</h2></div><span>${done} / ${ids.length} DONE</span></div>${ids.map((lessonId, index) => { const lesson = lessons.find(x => x.id === lessonId); if (!lesson) return ""; const isDone = completed.includes(lessonId); return `<a class="curriculum-row" href="#lesson/${lessonId}"><span>${isDone ? "✓" : String(index + 1).padStart(2, "0")}</span><div><strong>${esc(lesson.title)}</strong><small>${esc(lesson.summary)}</small></div><i>${isDone ? "DONE" : esc(lesson.time.toUpperCase())}</i><b>↗</b></a>`; }).join("")}</section><div class="inline-callout course-callout"><div><span class="eyebrow eyebrow-muted">NEED A CHANGE OF PACE?</span><h2>Try a problem instead.</h2><p>Practice is another way to learn the same idea.</p></div><a class="button button-dark" href="#practice">Go to practice ${arrow}</a></div></article></div>`;
 }
 function renderPractice(filter = "All") {
   const list = problems.filter(problem => filter === "All" || problem.difficulty === filter);
@@ -325,3 +332,82 @@ document.querySelector("#search-form").addEventListener("submit", event => {
   if (query) location.hash = `search/${encodeURIComponent(query)}`;
   else location.hash = "tutorials";
 });
+
+// Interactive 3D pointer tilt and spotlight sheen for stage and cards.
+(function initInteractive3D() {
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  const canHover = window.matchMedia("(hover: hover) and (pointer: fine)");
+  if (reducedMotion.matches || !canHover.matches) return;
+
+  const hero = document.querySelector(".hero");
+  const heroStage = document.querySelector("#hero-stage");
+  let heroFrame = 0;
+  let heroRect = null;
+
+  if (hero && heroStage) {
+    hero.addEventListener("pointerenter", () => { heroRect = hero.getBoundingClientRect(); });
+    hero.addEventListener("pointermove", event => {
+      if (heroFrame) cancelAnimationFrame(heroFrame);
+      const { clientX, clientY } = event;
+      heroFrame = requestAnimationFrame(() => {
+        const rect = heroRect || hero.getBoundingClientRect();
+        const nx = (clientX - rect.left) / rect.width - 0.5;
+        const ny = (clientY - rect.top) / rect.height - 0.5;
+        heroStage.style.setProperty("--rx", `${(-ny * 12).toFixed(2)}deg`);
+        heroStage.style.setProperty("--ry", `${(nx * 14).toFixed(2)}deg`);
+      });
+    });
+    hero.addEventListener("pointerleave", () => {
+      if (heroFrame) cancelAnimationFrame(heroFrame);
+      heroRect = null;
+      heroStage.style.setProperty("--rx", "0deg");
+      heroStage.style.setProperty("--ry", "0deg");
+    });
+  }
+
+  let activeCard = null;
+  let activeRect = null;
+  let cardFrame = 0;
+  const resetCard = card => {
+    if (!card) return;
+    card.style.setProperty("--rx", "0deg");
+    card.style.setProperty("--ry", "0deg");
+  };
+
+  document.addEventListener("pointermove", event => {
+    const card = event.target.closest(".path-card, .library-card, .article-card, .course-card, .daily-card");
+    if (activeCard && activeCard !== card) {
+      resetCard(activeCard);
+      activeRect = null;
+    }
+    if (card && card !== activeCard) activeRect = card.getBoundingClientRect();
+    activeCard = card;
+    if (!card) return;
+    if (cardFrame) cancelAnimationFrame(cardFrame);
+    const { clientX, clientY } = event;
+    const isWide = card.classList.contains("course-card") || card.classList.contains("daily-card");
+    const tiltX = isWide ? 3.5 : 8;
+    const tiltY = isWide ? 4 : 9;
+    cardFrame = requestAnimationFrame(() => {
+      const rect = activeRect || card.getBoundingClientRect();
+      const x = clientX - rect.left;
+      const y = clientY - rect.top;
+      const nx = x / rect.width - 0.5;
+      const ny = y / rect.height - 0.5;
+      card.style.setProperty("--mx", `${x.toFixed(1)}px`);
+      card.style.setProperty("--my", `${y.toFixed(1)}px`);
+      card.style.setProperty("--rx", `${(-ny * tiltX).toFixed(2)}deg`);
+      card.style.setProperty("--ry", `${(nx * tiltY).toFixed(2)}deg`);
+    });
+  });
+
+  document.addEventListener("pointerleave", () => {
+    resetCard(activeCard);
+    activeCard = null;
+    activeRect = null;
+  });
+  window.addEventListener("scroll", () => {
+    heroRect = null;
+    activeRect = null;
+  }, { passive: true });
+})();

@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#f7f8f4" />
+    <meta name="theme-color" content="#eaf2ee" />
     <meta name="description" content="Build practical skills, one idea at a time. Learn, practice, and grow with igothrough." />
     <title>igothrough — Learn by going through it</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -38,6 +38,8 @@
 
     <main id="main">
       <section class="hero" id="top">
+        <div class="hero-aurora" aria-hidden="true"></div>
+        <div class="hero-grid-3d" aria-hidden="true"></div>
         <div class="hero-grain" aria-hidden="true"></div>
         <div class="hero-inner">
           <div class="hero-copy">
@@ -50,11 +52,13 @@
               <input id="site-search" type="search" placeholder="What would you like to learn?" autocomplete="off" />
               <kbd>↵</kbd>
             </form>
-            <div class="popular-searches"><span>Try:</span><button type="button" data-search="python">Python</button><button type="button" data-search="design">UI design</button><button type="button" data-search="data">Data structures</button></div>
+            <div class="popular-searches"><span>Try:</span><button type="button" data-search="python">Python</button><button type="button" data-search="C++">C++</button><button type="button" data-search="data">Data structures</button></div>
           </div>
-          <div class="hero-art" aria-label="Illustration of a growing path through ideas">
+          <div class="hero-art" id="hero-stage" aria-label="Illustration of a growing path through ideas">
+            <div class="art-halo" aria-hidden="true"></div>
             <div class="art-orbit orbit-one"></div><div class="art-orbit orbit-two"></div>
             <div class="art-sun"></div>
+            <div class="art-prism" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span></div>
             <div class="art-card art-card-top"><span class="mini-label">TODAY’S NOTE</span><span class="art-card-line line-wide"></span><span class="art-card-line line-short"></span><span class="art-card-check">✓</span></div>
             <div class="art-path"><span class="path-node node-one">&lt;/&gt;</span><span class="path-node node-two">✳</span><span class="path-node node-three">↗</span></div>
             <div class="art-card art-card-bottom"><div class="avatar-stack"><i>J</i><i>M</i><i>A</i><b>+</b></div><span>Learning together<br /><strong>feels different.</strong></span></div>
